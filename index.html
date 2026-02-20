@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>MusB Diagnostics | Fast, Affordable, Local Testing</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#0066CC", // Strong Medical Blue
+                        "primary-hover": "#0052a3",
+                        "secondary": "#00BFA5", // Teal accent for health/wellness
+                        "background-light": "#F8FAFC", // Very light slate
+                        "background-dark": "#0F172A", // Deep slate for dark mode
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#1E293B",
+                        "text-light": "#334155",
+                        "text-dark": "#E2E8F0",
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .dark ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 5px;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Custom animation for cards */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark font-sans antialiased transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav
+        class="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-gray-100 dark:border-gray-800 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_4px_6px_-2px_rgba(0,0,0,0.05)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="flex items-center gap-3 group">
+                        <img src="images/logo.jpg" alt="MusB Diagnostics Logo"
+                            class="h-12 w-auto object-contain rounded-xl drop-shadow-md transition-all duration-300 group-hover:scale-105 group-hover:drop-shadow-xl">
+                        <span class="font-display text-xl font-bold tracking-tight text-gray-900 dark:text-white">
+                            MusB <span class="text-primary">Diagnostics</span>
+                        </span>
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors"
+                        href="#panels">Tests</a>
+                    <a class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors"
+                        href="#panels">Wellness Panels</a>
+                    <a class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors"
+                        href="#physicians">Physicians</a>
+                    <a class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors"
+                        href="#physicians">Professional</a>
+                    <a class="text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors"
+                        href="#contact">Contact</a>
+                    <a class="bg-primary hover:bg-primary-hover text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors shadow-lg shadow-primary/20"
+                        href="#contact">Book Now</a>
+                </div>
+                <div class="md:hidden flex items-center text-gray-600 dark:text-gray-300">
+                    <button id="mobile-menu-button" class="p-2">
+                        <span class="material-icons-outlined">menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+        class="relative pt-12 pb-20 lg:pt-24 lg:pb-32 overflow-hidden bg-gradient-to-br from-[#f8fafc] to-[#eef2f7] dark:from-background-dark dark:to-slate-900">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(0,102,204,0.03)_0%,transparent_50%)]">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal active">
+                    <h1
+                        class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-gray-900 dark:text-white mb-6">
+                        Fast, Affordable, and <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Local
+                            Diagnostic Testing</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 dark:text-gray-400 mb-6 max-w-xl leading-relaxed">
+                        Your neighborhood lab for self-pay patients, community physicians, facilities, and mobile
+                        phlebotomy.
+                    </p>
+                    <ul class="space-y-3 mb-10 text-gray-600 dark:text-gray-400">
+                        <li class="flex items-start gap-3">
+                            <span class="material-icons-outlined text-secondary mt-0.5">check_circle</span>
+                            <span>No doctor’s order required.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-icons-outlined text-secondary mt-0.5">check_circle</span>
+                            <span>Transparent pricing.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-icons-outlined text-secondary mt-0.5">check_circle</span>
+                            <span>Same- or next-day appointments.</span>
+                        </li>
+                    </ul>
+                    <div class="flex flex-wrap gap-4 mb-10">
+                        <a class="bg-gradient-to-r from-primary to-primary-hover hover:to-blue-700 text-white px-8 py-4 rounded-xl font-bold transition-all shadow-[0_10px_30px_rgba(0,102,204,0.3)] hover:shadow-[0_15px_40px_rgba(0,102,204,0.4)] hover:-translate-y-1 flex items-center gap-2"
+                            href="#contact">
+                            Book Tests
+                            <span class="material-icons-outlined text-sm">arrow_forward</span>
+                        </a>
+                        <a class="bg-white dark:bg-surface-dark border border-gray-200 dark:border-gray-700 hover:border-primary dark:hover:border-primary text-gray-700 dark:text-gray-200 px-8 py-3.5 rounded-lg font-medium transition-colors"
+                            href="#panels">
+                            View Wellness Panels
+                        </a>
+                    </div>
+                    <div class="accreditations-section">
+                        <h4>ACCREDITATIONS & COMPLIANCE</h4>
+                        <div class="accreditation-list">
+                            <div class="accreditation-item">
+                                <img src="images/clia-certification.webp" alt="CLIA Certified">
+                                <span>CLIA CERTIFIED</span>
+                            </div>
+                            <div class="accreditation-item">
+                                <img src="images/hipaa-compliance.webp" alt="HIPAA Compliant">
+                                <span>HIPAA COMPLIANT</span>
+                            </div>
+                            <div class="accreditation-item">
+                                <img src="images/cola-accreditation.webp" alt="COLA Accredited">
+                                <span>COLA ACCREDITED</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative reveal active" style="transition-delay: 200ms;">
+                    <div
+                        class="absolute -inset-4 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-2xl blur-2xl opacity-50 dark:opacity-20">
+                    </div>
+                    <img alt="Laboratory Technicians"
+                        class="relative rounded-2xl shadow-2xl w-full h-auto object-cover aspect-[4/3] border-4 border-white dark:border-gray-800"
+                        src="images/hero-lab.webp" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Points -->
+    <section class="py-16 bg-white dark:bg-surface-dark border-y border-gray-100 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-display text-2xl font-bold text-gray-900 dark:text-white mb-8">Designed for Convenience,
+                Priced for Access</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div
+                    class="p-6 rounded-xl bg-background-light dark:bg-background-dark border border-gray-200 dark:border-gray-700 hover:shadow-lg transition-shadow">
+                    <div
+                        class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center text-primary mb-4">
+                        <span class="material-icons-outlined">payments</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 dark:text-white mb-2">Self-Pay Friendly</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">upfront prices and fast results.</p>
+                </div>
+                <div
+                    class="p-6 rounded-xl bg-background-light dark:bg-background-dark border border-gray-200 dark:border-gray-700 hover:shadow-lg transition-shadow">
+                    <div
+                        class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center text-primary mb-4">
+                        <span class="material-icons-outlined">calendar_today</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 dark:text-white mb-2">Walk-In or Appointment</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">simple online booking.</p>
+                </div>
+                <div
+                    class="p-6 rounded-xl bg-background-light dark:bg-background-dark border border-gray-200 dark:border-gray-700 hover:shadow-lg transition-shadow">
+                    <div
+                        class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-lg flex items-center justify-center text-primary mb-4">
+                        <span class="material-icons-outlined">local_shipping</span>
+                    </div>
+                    <h3 class="font-bold text-lg text-gray-900 dark:text-white mb-2">Mobile Phlebotomy</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">home, ALFs, rehabs, churches, and community
+                        centers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wellness Panels -->
+    <section class="wellness-section" id="panels">
+        <div class="container">
+            <h2 class="reveal">Popular Wellness Panels</h2>
+
+            <div class="panels-grid">
+                <!-- Card 1 -->
+                <div class="panel-card popular reveal">
+                    <div class="badge-popular">MOST POPULAR</div>
+                    <h3>Essential Wellness Panel</h3>
+                    <p class="panel-desc">Annual health check with CBC, CMP, Lipid Panel, Thyroid, and Urinalysis.</p>
+                    <div class="panel-price">From $49</div>
+                    <a href="#contact" class="btn-book">Book Now</a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="panel-card reveal" style="transition-delay: 100ms;">
+                    <h3>Women’s Health & Hormone Panel</h3>
+                    <p class="panel-desc">Thyroid, hormones, vitamins, metabolism and more.</p>
+                    <div class="panel-price">From $129</div>
+                    <a href="#contact" class="btn-book">Book Now</a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="panel-card reveal" style="transition-delay: 200ms;">
+                    <h3>Men’s Health & Testosterone Panel</h3>
+                    <p class="panel-desc">Testosterone, thyroid, vitamins, lipids, and general health.</p>
+                    <div class="panel-price">From $129</div>
+                    <a href="#contact" class="btn-book">Book Now</a>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="panel-card reveal" style="transition-delay: 300ms;">
+                    <h3>Metabolic & Weight Health Panel</h3>
+                    <p class="panel-desc">Glucose, HbA1c, lipids, inflammation, insulin and more.</p>
+                    <div class="panel-price">From $99</div>
+                    <a href="#contact" class="btn-book">Book Now</a>
+                </div>
+            </div>
+
+            <!-- Trust Bar -->
+            <div class="trust-bar reveal">
+                <p>Explore our complete list of comprehensive panel options.</p>
+                <a href="#panels" class="btn-view-all">View All Panels</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4 — Individual Tests -->
+    <section class="py-20 bg-gray-50 dark:bg-slate-900/50" id="individual-tests">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="max-w-3xl mx-auto reveal">
+                <h2 class="font-display text-3xl font-bold text-gray-900 dark:text-white mb-6">Individual Tests</h2>
+                <p class="text-lg text-gray-600 dark:text-gray-400 mb-10 leading-relaxed">
+                    Choose from dozens of blood, urine, hormone, vitamin, infection, and wellness tests. Clear pricing.
+                    Simple results. No appointments required.
+                </p>
+                <a class="inline-block bg-primary hover:bg-primary-hover text-white px-8 py-4 rounded-xl font-bold transition-all shadow-lg shadow-primary/20 hover:-translate-y-1"
+                    href="#contact">Browse All Tests</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5 — How It Works -->
+    <section class="py-24 bg-white dark:bg-surface-dark" id="how-it-works">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-display text-4xl font-bold text-gray-900 dark:text-white text-center mb-16 reveal">How It
+                Works</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div class="relative reveal" style="transition-delay: 0ms;">
+                    <div
+                        class="bg-background-light dark:bg-background-dark p-8 rounded-2xl border border-gray-100 dark:border-gray-800 relative z-10 h-full">
+                        <div
+                            class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary font-bold text-xl mb-6">
+                            1</div>
+                        <h3 class="font-bold text-xl mb-4">Choose your tests.</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">Select panels or individual tests with
+                            upfront prices.</p>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="relative reveal" style="transition-delay: 100ms;">
+                    <div
+                        class="bg-background-light dark:bg-background-dark p-8 rounded-2xl border border-gray-100 dark:border-gray-800 relative z-10 h-full">
+                        <div
+                            class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary font-bold text-xl mb-6">
+                            2</div>
+                        <h3 class="font-bold text-xl mb-4">Book your visit.</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">Pick our New Port Richey lab or request
+                            mobile phlebotomy for home or facilities.</p>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="relative reveal" style="transition-delay: 200ms;">
+                    <div
+                        class="bg-background-light dark:bg-background-dark p-8 rounded-2xl border border-gray-100 dark:border-gray-800 relative z-10 h-full">
+                        <div
+                            class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary font-bold text-xl mb-6">
+                            3</div>
+                        <h3 class="font-bold text-xl mb-4">Pay online.</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">Secure and fast checkout.</p>
+                    </div>
+                </div>
+                <!-- Step 4 -->
+                <div class="relative reveal" style="transition-delay: 300ms;">
+                    <div
+                        class="bg-background-light dark:bg-background-dark p-8 rounded-2xl border border-gray-100 dark:border-gray-800 relative z-10 h-full">
+                        <div
+                            class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary font-bold text-xl mb-6">
+                            4</div>
+                        <h3 class="font-bold text-xl mb-4">Get your results.</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm">Most results available within 24–48 hours.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-16 reveal">
+                <a class="inline-block border-2 border-primary text-primary hover:bg-primary hover:text-white px-8 py-3.5 rounded-xl font-bold transition-all"
+                    href="#contact">Learn More</a>
+            </div>
+        </div>
+    </section>
+    <section class="py-20 bg-gray-50 dark:bg-slate-900/50" id="physicians">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="bg-white dark:bg-surface-dark rounded-3xl p-10 border border-gray-100 dark:border-gray-700 shadow-sm reveal"
+                    id="mobile-services">
+                    <h2 class="font-display text-3xl font-bold text-gray-900 dark:text-white mb-6">Mobile Phlebotomy
+                        Services
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6 text-base">We bring the lab to you. We offer mobile
+                        blood and urine collection for:</p>
+                    <ul class="space-y-4 mb-10 text-base text-gray-700 dark:text-gray-300">
+                        <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-secondary"></span>
+                            Seniors at home.</li>
+                        <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-secondary"></span>
+                            Assisted Living, Memory Care, SNFs, and rehabs.</li>
+                        <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-secondary"></span>
+                            Primary care offices and specialists.</li>
+                        <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-secondary"></span>
+                            Community centers, churches, and organizations.</li>
+                    </ul>
+                    <p class="text-sm font-bold text-gray-500 mb-6 font-display tracking-wide uppercase">Flexible
+                        scheduling. Professional staff. Fast turnaround.</p>
+                    <a class="inline-block bg-primary hover:bg-primary-hover text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-lg shadow-primary/20"
+                        href="#contact">Request Mobile Services</a>
+                </div>
+                <div class="bg-white dark:bg-surface-dark rounded-3xl p-10 border border-gray-100 dark:border-gray-700 shadow-sm reveal"
+                    style="transition-delay: 100ms;">
+                    <h2 class="font-display text-3xl font-bold text-gray-900 dark:text-white mb-6">For Community
+                        Physicians</h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6 text-base">Partner with MusB Diagnostics for
+                        reliable, local testing.</p>
+                    <div class="text-sm font-bold text-gray-500 mb-4 font-display tracking-tight text-primary">WE
+                        PROVIDE:</div>
+                    <ul class="space-y-4 mb-10 text-base text-gray-700 dark:text-gray-300">
+                        <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-secondary"></span>
+                            Same-day home or office draws.</li>
+                        <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-secondary"></span>
+                            Fast results for CBC, CMP, thyroid, vitamins, hormones, lipids, A1c, and more.</li>
+                        <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-secondary"></span>
+                            Drop-off and pickup services.</li>
+                        <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-secondary"></span>
+                            Referral programs for ongoing clinical trials.</li>
+                        <li class="flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-secondary"></span>
+                            Dedicated support for your staff.</li>
+                    </ul>
+                    <a class="inline-block bg-primary hover:bg-primary-hover text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-lg shadow-primary/20"
+                        href="#contact">Physician Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 8 — For Facilities -->
+    <section class="py-20 bg-white dark:bg-surface-dark border-t border-gray-100 dark:border-gray-800" id="facilities">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="bg-gradient-to-br from-primary/5 to-secondary/5 
+                rounded-[2.5rem] 
+                p-8 sm:p-12 
+                border border-gray-100 dark:border-gray-800 
+                reveal">
+
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+                    <!-- LEFT CONTENT -->
+                    <div>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-6">
+                            For Facilities (ALFs, SNFs, REHABS)
+                        </h2>
+
+                        <p class="text-lg text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
+                            Support your residents with on-site weekly blood and urine collection.
+                        </p>
+
+                        <div class="text-sm font-bold text-primary mb-4 tracking-wide uppercase">
+                            MUSB Offers:
+                        </div>
+
+                        <ul class="grid sm:grid-cols-2 gap-5 mb-10 text-gray-700 dark:text-gray-300">
+
+                            <li class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-secondary text-base mt-1">check_circle</span>
+                                <span>Scheduled weekly routes.</span>
+                            </li>
+
+                            <li class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-secondary text-base mt-1">check_circle</span>
+                                <span>Standing orders and routine panels.</span>
+                            </li>
+
+                            <li class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-secondary text-base mt-1">check_circle</span>
+                                <span>Special senior pricing.</span>
+                            </li>
+
+                            <li class="flex items-start gap-3">
+                                <span class="material-icons-outlined text-secondary text-base mt-1">check_circle</span>
+                                <span>Rapid communication with facility nurses.</span>
+                            </li>
+
+                        </ul>
+
+                        <a href="#contact" class="inline-block bg-primary hover:bg-primary-hover 
+                    text-white px-10 py-4 rounded-xl font-bold 
+                    transition-all shadow-xl shadow-primary/20">
+                            Facility Services
+                        </a>
+                    </div>
+
+                    <!-- RIGHT IMAGE -->
+                    <div class="relative">
+
+                        <!-- Soft glow background -->
+                        <div class="absolute -inset-6 bg-gradient-to-r 
+                      from-primary/20 to-secondary/20 
+                      rounded-3xl blur-2xl opacity-30">
+                        </div>
+
+                        <img src="images/facility-collection.webp"
+                            alt="On-site blood collection at assisted living facility" loading="lazy" class="relative rounded-3xl shadow-2xl 
+                   w-full 
+                   h-[300px] 
+                   sm:h-[400px] 
+                   lg:h-[520px] 
+                   object-cover">
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 9 — Why MusB Diagnostics? -->
+    <section class="py-24 bg-gray-50 dark:bg-slate-900/50" id="why-us">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center reveal">
+                <h2 class="font-display text-4xl font-bold text-gray-900 dark:text-white mb-12">Why MusB Diagnostics?
+                </h2>
+                <div class="grid sm:grid-cols-2 gap-8 text-left">
+                    <div class="flex gap-4">
+                        <div
+                            class="flex-shrink-0 w-8 h-8 bg-secondary/10 rounded-full flex items-center justify-center text-secondary">
+                            <span class="material-icons-outlined text-sm">check</span>
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-300 font-medium">CLIA-certified, COLA-accredited lab.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div
+                            class="flex-shrink-0 w-8 h-8 bg-secondary/10 rounded-full flex items-center justify-center text-secondary">
+                            <span class="material-icons-outlined text-sm">check</span>
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-300 font-medium">Local team with strong community
+                            service.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div
+                            class="flex-shrink-0 w-8 h-8 bg-secondary/10 rounded-full flex items-center justify-center text-secondary">
+                            <span class="material-icons-outlined text-sm">check</span>
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-300 font-medium">Senior-friendly services.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div
+                            class="flex-shrink-0 w-8 h-8 bg-secondary/10 rounded-full flex items-center justify-center text-secondary">
+                            <span class="material-icons-outlined text-sm">check</span>
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-300 font-medium">Affordable, transparent pricing for
+                            self-pay patients.</p>
+                    </div>
+                    <div class="flex gap-4 sm:col-span-2">
+                        <div
+                            class="flex-shrink-0 w-8 h-8 bg-secondary/10 rounded-full flex items-center justify-center text-secondary">
+                            <span class="material-icons-outlined text-sm">check</span>
+                        </div>
+                        <p class="text-gray-700 dark:text-gray-300 font-medium">Trusted by physicians, long-term care
+                            facilities, and families.</p>
+                    </div>
+                </div>
+                <div class="mt-12">
+                    <a href="#contact"
+                        class="inline-block bg-primary hover:bg-primary-hover text-white px-10 py-4 rounded-xl font-bold transition-all shadow-xl shadow-primary/20 hover:-translate-y-1">
+                        About Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specials Section -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-display text-3xl font-bold text-gray-900 dark:text-white mb-2 reveal">Current Specials</h2>
+            <p class="reveal text-gray-600 dark:text-gray-400 mb-10 text-sm">Limited-time savings designed for families,
+                seniors, and community groups.</p>
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Special 1 -->
+                <div
+                    class="bg-gradient-to-br from-blue-50 to-white dark:from-slate-800 dark:to-surface-dark rounded-2xl p-8 border border-blue-100 dark:border-gray-700 shadow-sm relative overflow-hidden reveal">
+                    <span
+                        class="inline-block bg-blue-100 dark:bg-blue-900 text-primary dark:text-blue-100 text-xs font-bold px-3 py-1 rounded-full mb-4">Limited-time
+                        offer</span>
+                    <h3 class="font-bold text-xl text-gray-900 dark:text-white mb-2">Holiday Wellness Special</h3>
+                    <div class="flex items-end gap-2 mb-4">
+                        <span class="text-4xl font-extrabold text-primary">$49</span>
+                    </div>
+                    <p class="text-sm text-gray-700 dark:text-gray-300 mb-6">Includes 42-test wellness panel + free
+                        urinalysis.</p>
+                    <a class="inline-block w-full text-center bg-primary hover:bg-primary-hover text-white px-6 py-3 rounded-xl font-bold transition-all"
+                        href="#contact">Claim Offer</a>
+                </div>
+                <!-- Special 2 -->
+                <div class="bg-white dark:bg-surface-dark rounded-3xl p-10 border border-gray-200 dark:border-gray-700 shadow-sm relative reveal h-full flex flex-col"
+                    style="transition-delay: 100ms;">
+                    <span
+                        class="inline-block bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs font-bold px-3 py-1 rounded-full mb-4 w-fit">Ask
+                        our team</span>
+                    <h3 class="font-bold text-2xl text-gray-900 dark:text-white mb-4">Senior Wellness Discount</h3>
+                    <p class="text-base text-gray-600 dark:text-gray-400 mb-10 leading-relaxed flex-grow">Special
+                        pricing for adults 60+.</p>
+                    <a class="inline-block w-full text-center border-2 border-gray-200 dark:border-gray-600 hover:border-primary dark:hover:border-primary text-gray-700 dark:text-white px-8 py-4 rounded-xl font-bold transition-all"
+                        href="#contact">Learn More</a>
+                </div>
+                <!-- Special 3 -->
+                <div class="bg-white dark:bg-surface-dark rounded-3xl p-10 border border-gray-200 dark:border-gray-700 shadow-sm relative reveal h-full flex flex-col"
+                    style="transition-delay: 200ms;">
+                    <span
+                        class="inline-block bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs font-bold px-3 py-1 rounded-full mb-4 w-fit">Group
+                        Valid</span>
+                    <h3 class="font-bold text-2xl text-gray-900 dark:text-white mb-4">Free Home Pickup for Groups of 5+
+                    </h3>
+                    <p class="text-base text-gray-600 dark:text-gray-400 mb-10 leading-relaxed flex-grow">Offer valid
+                        for home and community groups.</p>
+                    <a class="inline-block w-full text-center border-2 border-gray-200 dark:border-gray-600 hover:border-primary dark:hover:border-primary text-gray-700 dark:text-white px-8 py-4 rounded-xl font-bold transition-all"
+                        href="#contact">Schedule Group</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 11 — Contact Section -->
+    <section class="py-20 bg-white dark:bg-surface-dark border-t border-gray-200 dark:border-gray-700" id="contact">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-display text-3xl font-bold text-gray-900 dark:text-white mb-2">Contact & Support</h2>
+            <p class="text-gray-600 dark:text-gray-400 mb-6">Need help choosing tests or booking? Our team is one call
+                away.</p>
+            <div class="grid lg:grid-cols-2 gap-16">
+                <div class="reveal">
+                    <div class="mb-12 space-y-6">
+                        <div class="flex items-center gap-4 text-gray-900 dark:text-white">
+                            <span class="material-icons-outlined text-primary text-3xl">phone</span>
+                            <div class="flex flex-col">
+                                <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Phone</span>
+                                <a href="tel:8134190781"
+                                    class="text-3xl font-extrabold hover:text-primary transition-colors tracking-tight">(813)
+                                    419-0781</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 text-gray-700 dark:text-gray-300">
+                            <span class="material-icons-outlined text-primary text-2xl">email</span>
+                            <div class="flex flex-col">
+                                <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Email</span>
+                                <a href="mailto:info@musbdiagnostics.com"
+                                    class="text-lg hover:text-primary transition-colors font-medium">info@musbdiagnostics.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 text-gray-700 dark:text-gray-300">
+                            <span class="material-icons-outlined text-primary text-2xl">location_on</span>
+                            <div class="flex flex-col">
+                                <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Address</span>
+                                <span class="text-lg font-medium">New Port Richey, FL, USA</span>
+                            </div>
+                        </div>
+                    </div>
+                    <form class="space-y-5">
+                        <div class="grid sm:grid-cols-3 gap-5">
+                            <input
+                                class="w-full rounded-xl border-gray-200 dark:border-gray-600 bg-background-light dark:bg-slate-800 text-gray-900 dark:text-white py-4 px-5 focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all shadow-sm"
+                                placeholder="Full Name" required type="text" />
+                            <input
+                                class="w-full rounded-xl border-gray-200 dark:border-gray-600 bg-background-light dark:bg-slate-800 text-gray-900 dark:text-white py-4 px-5 focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all shadow-sm"
+                                placeholder="Email Address" required type="email" />
+                            <input
+                                class="w-full rounded-xl border-gray-200 dark:border-gray-600 bg-background-light dark:bg-slate-800 text-gray-900 dark:text-white py-4 px-5 focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all shadow-sm"
+                                placeholder="Phone Number" type="tel" />
+                        </div>
+                        <textarea
+                            class="w-full rounded-xl border-gray-200 dark:border-gray-600 bg-background-light dark:bg-slate-800 text-gray-900 dark:text-white py-4 px-5 h-40 focus:ring-4 focus:ring-primary/10 focus:border-primary transition-all shadow-sm"
+                            placeholder="How can we help?"></textarea>
+                        <button
+                            class="w-full bg-gradient-to-r from-primary to-primary-hover text-white px-8 py-5 rounded-xl font-extrabold text-lg transition-all shadow-xl shadow-primary/25 hover:shadow-2xl hover:-translate-y-0.5"
+                            type="submit">Send Message</button>
+                    </form>
+                </div>
+                <div class="h-full min-h-[450px] rounded-[2rem] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.08)] border border-gray-100 dark:border-gray-700 reveal"
+                    style="transition-delay: 100ms;">
+                    <!-- Live Google Map Integration -->
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d6362.970326585431!2d-82.709633!3d28.217776!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88c291e526b3babf%3A0x551f1e65be2161c1!2sMusB%20Research%20and%20Diagnostics!5e1!3m2!1sen!2sin!4v1771582508473!5m2!1sen!2sin"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <img src="images/logo.jpg" alt="MusB Diagnostics Logo"
+                            class="h-10 w-auto object-contain rounded-lg">
+                        <span class="font-display text-lg font-bold tracking-tight text-white">
+                            MusB <span class="text-secondary">Diagnostics</span>
+                        </span>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed max-w-sm mb-8">
+                        Providing fast, affordable, and accurate diagnostic services to New Port Richey and the
+                        surrounding Florida communities. Specialist in mobile collection and professional site services.
+                    </p>
+                    <div class="flex items-center gap-6">
+                        <div
+                            class="bg-white p-2 rounded-xl group cursor-pointer transition-all hover:scale-110 shadow-sm border border-gray-100">
+                            <img src="images/clia-certification.webp" alt="CLIA Certified"
+                                class="h-10 w-auto object-contain">
+                        </div>
+                        <div
+                            class="bg-white p-2 rounded-xl group cursor-pointer transition-all hover:scale-110 shadow-sm border border-gray-100">
+                            <img src="images/hipaa-compliance.webp" alt="HIPAA Compliant"
+                                class="h-10 w-auto object-contain">
+                        </div>
+                        <div
+                            class="bg-white p-2 rounded-xl group cursor-pointer transition-all hover:scale-110 shadow-sm border border-gray-100">
+                            <img src="images/cola-accreditation.webp" alt="COLA Accredited"
+                                class="h-10 w-auto object-contain">
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-6">Quick Links</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a class="hover:text-primary transition-colors" href="#panels">Wellness Panels</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#physicians">Mobile Services</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#physicians">Professional Labs</a>
+                        </li>
+                        <li><a class="hover:text-primary transition-colors" href="#contact">Contact Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-6 text-white uppercase tracking-wider">Compliance</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li><a class="hover:text-primary transition-colors" href="#">HIPAA Notice</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+                        <li><a class="hover:text-primary transition-colors" href="#">Terms of Use</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-6 text-white uppercase tracking-wider">Social</h4>
+                    <div class="flex gap-3">
+                        <a class="w-11 h-11 bg-slate-800 border border-slate-700/50 rounded-xl flex items-center justify-center hover:bg-primary hover:border-primary transition-all duration-300 group"
+                            href="https://linkedin.com/company/musb-res" target="_blank" rel="noopener noreferrer"
+                            aria-label="LinkedIn">
+                            <i
+                                class="fa-brands fa-linkedin-in text-white text-lg transition-transform group-hover:scale-110"></i>
+                        </a>
+                        <a class="w-11 h-11 bg-slate-800 border border-slate-700/50 rounded-xl flex items-center justify-center hover:bg-primary hover:border-primary transition-all duration-300 group"
+                            href="https://x.com/MusbDiagnostics" target="_blank" rel="noopener noreferrer"
+                            aria-label="X">
+                            <i
+                                class="fa-brands fa-x-twitter text-white text-lg transition-transform group-hover:scale-110"></i>
+                        </a>
+                        <a class="w-11 h-11 bg-slate-800 border border-slate-700/50 rounded-xl flex items-center justify-center hover:bg-primary hover:border-primary transition-all duration-300 group"
+                            href="https://www.instagram.com/musb.diagnostics/" target="_blank" rel="noopener noreferrer"
+                            aria-label="Instagram">
+                            <i
+                                class="fa-brands fa-instagram text-white text-xl transition-transform group-hover:scale-110"></i>
+                        </a>
+                        <a class="w-11 h-11 bg-slate-800 border border-slate-700/50 rounded-xl flex items-center justify-center hover:bg-primary hover:border-primary transition-all duration-300 group"
+                            href="https://www.facebook.com/p/MusB-Diagnostics-61573528440734/" target="_blank"
+                            rel="noopener noreferrer" aria-label="Facebook">
+                            <i
+                                class="fa-brands fa-facebook-f text-white text-lg transition-transform group-hover:scale-110"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-gray-500">© 2026 MusB Diagnostics. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <button id="theme-toggle"
+                        class="p-2 rounded-full border border-gray-800 hover:border-primary transition-colors">
+                        <span class="material-icons-outlined text-sm">dark_mode</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-[60] bg-surface-dark/95 backdrop-blur-lg flex flex-col items-center justify-center space-y-8 transition-all duration-300 opacity-0 pointer-events-none">
+        <button id="mobile-menu-close" class="absolute top-6 right-6 text-white p-2">
+            <span class="material-icons-outlined text-3xl">close</span>
+        </button>
+        <a class="text-2xl font-bold text-white hover:text-primary transition-colors mobile-nav-link"
+            href="#panels">Tests</a>
+        <a class="text-2xl font-bold text-white hover:text-primary transition-colors mobile-nav-link"
+            href="#panels">Wellness Panels</a>
+        <a class="text-2xl font-bold text-white hover:text-primary transition-colors mobile-nav-link"
+            href="#physicians">Professional Services</a>
+        <a class="text-2xl font-bold text-white hover:text-primary transition-colors mobile-nav-link"
+            href="#contact">Contact</a>
+        <a class="bg-primary text-white px-8 py-4 rounded-xl font-bold shadow-xl shadow-primary/20 mobile-nav-link"
+            href="#contact">Book Now</a>
+    </div>
+
+    <script>
+        // Scroll Animation Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Dark Mode Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+
+        // Default to light theme if no preference is stored
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            // Note: If we want to FORCE light theme as the initial state regardless of system preference:
+            // For now, I will let system preference lead OR default to light if nothing is set.
+            // But to satisfy "make it light theme", I will ensure if no theme is set, it's light.
+            if (!localStorage.theme) {
+                html.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else if (localStorage.theme === 'dark') {
+                html.classList.add('dark');
+            }
+        } else {
+            html.classList.remove('dark');
+        }
+
+        // Specifically for this request, ensure we START in light mode if first time
+        if (!localStorage.theme) {
+            html.classList.remove('dark');
+            localStorage.theme = 'light';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
+        });
+
+        // Mobile Menu Logic
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuClose = document.getElementById('mobile-menu-close');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        const toggleMenu = (show) => {
+            if (show) {
+                mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+                document.body.style.overflow = 'auto';
+            }
+        };
+
+        mobileMenuButton.addEventListener('click', () => toggleMenu(true));
+        mobileMenuClose.addEventListener('click', () => toggleMenu(false));
+        mobileNavLinks.forEach(link => link.addEventListener('click', () => toggleMenu(false)));
+    </script>
+</body>
+
+</html>
